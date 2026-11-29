@@ -10,6 +10,10 @@ import { ColorBox1HooksNew } from '@/components/ColorBox/ColorBox-1-HooksNew.jsx
 
 import { ColorBox1HooksUseEffect } from '@/components/ColorBox/ColorBox-1-HooksUseEffect'
 
+import { ColorBoxLifeCycleClass } from '@/components/ColorBoxLifeCycle/ColorBoxLifeCycleClass.jsx'
+
+import {ColorBoxLifeCycleHooks } from '@/components/ColorBoxLifeCycle/ColorBoxLifeCycleHooks.jsx'
+
 const colorBoxOptions = [
     { label: 'red', color: '#ff0000' },
     { label: 'orange', color: '#ffa500' },
@@ -28,8 +32,10 @@ export function AppColorBox() {
             {/* //! Hooks */}
             {/* <ColorBox1Class colorBoxes={colorBoxOptions} />
             <ColorBox1Hooks colorBoxes={colorBoxOptions} /> */}
-            <ColorBox1HooksNew colorBoxes={colorBoxOptions} />
-            <ColorBox1HooksUseEffect colorBoxes={colorBoxOptions} />
+            {/* <ColorBox1HooksNew colorBoxes={colorBoxOptions} />
+            <ColorBox1HooksUseEffect colorBoxes={colorBoxOptions} /> */}
+            <ColorBoxLifeCycleClass colorBoxes={colorBoxOptions} />
+            <ColorBoxLifeCycleHooks colorBoxes={colorBoxOptions} />
         </>
     )
 };
