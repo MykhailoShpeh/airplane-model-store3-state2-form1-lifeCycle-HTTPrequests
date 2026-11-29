@@ -4,52 +4,38 @@ import css from "./ColorBoxLifeCycle.module.css";
 
 export function ColorBoxLifeCycleHooks({ colorBoxes }) {
     const [activeButtonIdx, setActiveButtonIdx] = useState(null)
-    const [selectedButtonsIdx, setSelectedButtonsIdx] = useState([])
+    const [selectedButtonsIdx, setSelectedButtonsIdx] = useState(JSON.parse(localStorage.getItem("selectedIdx")) ?? [])
 
-    //! 2.localStorage - Створення запису в localStorage під час першого запуску якщо його немає
-    // componentDidMount() { //todo: звичайний метод класу
-    //     console.log("1️⃣❗️.componentDidMount");
-    //     const saved = localStorage.getItem("selectedIdx");
-    //     if (!saved) {
-    //         localStorage.setItem("selectedIdx", JSON.stringify([]));
-    //     };
+    useEffect(() => {
+        console.log("1️⃣❗️.componentDidMount --> useEffect1: [], selectedIdx");
+        const saved = localStorage.getItem("selectedIdx");
+        if (!saved) {
+            localStorage.setItem("selectedIdx", JSON.stringify([]));
+        };
 
-    //     //todo: Оновлення state "activeButtonIdx" при наявності значень в localStorage "activeButtonIdx" за допомогою  componentDidMount
-    //     const activeButtonIdx = localStorage.getItem("activeButtonIdx");
-    //     console.log("❇️activeButtonIdx:", activeButtonIdx);
+        //todo: Оновлення state "activeButtonIdx" при наявності значень в localStorage "activeButtonIdx" за допомогою  componentDidMount
+        const activeButtonIdx = localStorage.getItem("activeButtonIdx");
+        console.log("❇️activeButtonIdx:", activeButtonIdx);
 
-    //     const parsedActiveButtonIdx = JSON.parse(activeButtonIdx);
-    //     console.log("❇️❇️parsedActiveButtonIdx:", parsedActiveButtonIdx);
+        const parsedActiveButtonIdx = JSON.parse(activeButtonIdx);
+        console.log("❇️❇️parsedActiveButtonIdx:", parsedActiveButtonIdx);
 
-    //     //todo: Оновлення state "activeButtonIdx":
-    //     if (parsedActiveButtonIdx !== null) {
-    //         this.setState({ activeButtonIdx: parsedActiveButtonIdx })
-    //     };
-    // };
+        //todo: Оновлення state "activeButtonIdx":
+        if (parsedActiveButtonIdx !== null) {
+            setActiveButtonIdx(parsedActiveButtonIdx)
+        };
+    }, [])
 
-    // //! 3.localStorage - Оновлення(синхронізація) localStorage при кожній зміні selectedButtonsIdx
-    // componentDidUpdate(prevProps, prevState) { //todo: звичайний метод класу
-    //     console.log("2️⃣❗️.componentDidUpdate");
-    //     if (prevState.selectedButtonsIdx !== this.state.selectedButtonsIdx) {
-    //         localStorage.setItem(
-    //             "selectedIdx",
-    //             JSON.stringify(this.state.selectedButtonsIdx)
-    //         );
-    //     };
+    useEffect(() => {
+        console.log("2️⃣❗️.componentDidUpdate --> useEffect2: [selectedButtonsIdx]");
+        localStorage.setItem("selectedIdx", JSON.stringify(selectedButtonsIdx));
+    }, [selectedButtonsIdx])
 
-    //     //todo: 1.Перевірка оновлення компонента у звичайному методі класу componentDidUpdate:
-    //     const prevActiveButtonIdx = prevState.activeButtonIdx;
-    //     const nextActiveButtonIdx = this.state.activeButtonIdx;
+    useEffect(() => {
+        console.log("3️⃣❗️.componentDidUpdate --> useEffect3: [activeButtonIdx]");
 
-    //     console.log("🔙prevActiveButtonIdx:", prevActiveButtonIdx);
-    //     console.log("🔜nextActiveButtonIdx:", nextActiveButtonIdx);
-
-    //     if (prevActiveButtonIdx !== nextActiveButtonIdx) {
-    //         console.log("❗️⭕️❗️Оновлено поле 'state.activeButtonIdx'");
-    //         //todo: Оновлення localStorage "activeButtonIdx":
-    //         localStorage.setItem("activeButtonIdx", JSON.stringify(nextActiveButtonIdx));
-    //     };
-    // };
+        localStorage.setItem("activeButtonIdx", JSON.stringify(activeButtonIdx));
+    }, [activeButtonIdx])
 
     const setActiveIdx = index => {
         let newSelectedButtonsIdx;

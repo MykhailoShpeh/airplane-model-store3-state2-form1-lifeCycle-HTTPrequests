@@ -34,7 +34,7 @@ export function AppColorBox() {
             <ColorBox1Hooks colorBoxes={colorBoxOptions} /> */}
             {/* <ColorBox1HooksNew colorBoxes={colorBoxOptions} />
             <ColorBox1HooksUseEffect colorBoxes={colorBoxOptions} /> */}
-            <ColorBoxLifeCycleClass colorBoxes={colorBoxOptions} />
+            {/* <ColorBoxLifeCycleClass colorBoxes={colorBoxOptions} /> */}
             <ColorBoxLifeCycleHooks colorBoxes={colorBoxOptions} />
         </>
     )
