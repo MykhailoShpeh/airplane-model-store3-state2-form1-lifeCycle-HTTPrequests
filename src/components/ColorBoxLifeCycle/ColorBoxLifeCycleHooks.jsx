@@ -4,7 +4,26 @@ import css from "./ColorBoxLifeCycle.module.css";
 
 export function ColorBoxLifeCycleHooks({ colorBoxes }) {
     const [activeButtonIdx, setActiveButtonIdx] = useState(null)
-    const [selectedButtonsIdx, setSelectedButtonsIdx] = useState(JSON.parse(localStorage.getItem("selectedIdx")) ?? [])
+    //todo: 1.1.localStorage - ЗВИЧАЙНА ініціалізація state з localStorage. Масив індексів обраних елементів
+    // const [selectedButtonsIdx, setSelectedButtonsIdx] = useState(
+    //     JSON.parse(localStorage.getItem("selectedIdx")) ?? []
+    // );
+
+    //! 1.2.localStorage - ЛІНИВА ініціалізація state з localStorage. Масив індексів обраних елементів
+    //! ----- Переваги ЛІНІВОЇ ініціалізації: -----
+    //!     1. Менше звернень до localStorage. Не потрібно повторно читати збережені дані при кожному рендерингу.
+    //!     2. Менше зайвих обчислень JSON.parse() виконується для початкового значення, а не при кожному рендерингу.
+    //!     3. Більш правильна ініціалізація стану. Початкове значення обчислюється тоді, коли React створює стан.
+    //todo: var.1 - варіант з явним поверненням
+    // const [selectedButtonsIdx, setSelectedButtonsIdx] = useState(() => {
+    //     console.log("✴️Початкове значення selectedButtonsIdx");
+    //     return JSON.parse(localStorage.getItem("selectedIdx")) ?? [];
+    // });
+
+//todo: var.2 - скрочений варіант з неявним поверненням
+    const [selectedButtonsIdx, setSelectedButtonsIdx] = useState(() =>
+        JSON.parse(localStorage.getItem("selectedIdx")) ?? []
+    );
 
     useEffect(() => {
         console.log("1️⃣❗️.componentDidMount --> useEffect1: [], selectedIdx");
