@@ -16,6 +16,8 @@ import {
   AppUncontrolledElementsForm, //! 4.4.1.Неконтрольовані елементи форм
   AppControlledElementsForm, //! 4.4.2.Контрольовані елементи форм
   AppComplexForms, //! 4.4.3.Складні форми
+  AppComplexFormsClass,
+  AppComplexFormsHooks,
   AppHTTPRequestBasics,
   AppHTTPRequestAdvanced,
   AppUseEffect1,
@@ -31,20 +33,22 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter basename="/airplane-model-store3-state2-form1-lifeCycle-HTTPrequests">
       {/* <App /> */}
       {/* <AppCounter /> */}
-      <AppColorBox /> 
+      {/* <AppColorBox /> */}
       {/* <AppSearchDebounce /> */}
       {/* <AppSearchDebounceTextBacklight /> */}
       {/* <AppUncontrolledElementsForm onSubmit={values => console.log(values)} /> */}
       {/* <AppControlledElementsForm /> */}
       {/* <AppComplexForms onSubmit={values => console.log(values)}/> */}
       {/* <AppComplexForms /> */}
+      {/* < AppComplexFormsClass /> */}
+      < AppComplexFormsHooks />
       {/* //! HTTPRequest */}
       {/* <AppHTTPRequestBasics /> */}
       {/* <AppHTTPRequestAdvanced /> */}
       {/* <AppUseEffect1 />  */}
       {/* <AppUseEffect2 /> */}
     </BrowserRouter>
-    </>
+  </>
   // </StrictMode >
 );
 
