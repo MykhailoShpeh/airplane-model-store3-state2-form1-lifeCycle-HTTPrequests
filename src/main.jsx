@@ -21,7 +21,8 @@ import {
   AppHTTPRequestBasics,
   AppHTTPRequestAdvanced,
   AppUseEffect1,
-  AppUseEffect2
+  AppUseEffect2,
+  AppUseRef
 } from '@/components/App';
 // import { AppCounter } from './components/App/AppCounter';
 
@@ -41,12 +42,13 @@ createRoot(document.getElementById('root')).render(
       {/* <AppComplexForms onSubmit={values => console.log(values)}/> */}
       {/* <AppComplexForms /> */}
       {/* < AppComplexFormsClass /> */}
-      < AppComplexFormsHooks />
+      {/* < AppComplexFormsHooks /> */}
       {/* //! HTTPRequest */}
       {/* <AppHTTPRequestBasics /> */}
       {/* <AppHTTPRequestAdvanced /> */}
       {/* <AppUseEffect1 />  */}
       {/* <AppUseEffect2 /> */}
+      < AppUseRef />
     </BrowserRouter>
   </>
   // </StrictMode >
