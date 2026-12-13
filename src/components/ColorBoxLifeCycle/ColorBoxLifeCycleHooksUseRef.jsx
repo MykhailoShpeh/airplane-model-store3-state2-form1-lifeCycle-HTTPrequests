@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import css from "./ColorBoxLifeCycle.module.css";
 
 
@@ -25,6 +25,20 @@ export function ColorBoxLifeCycleHooksUseRef({ colorBoxes }) {
         JSON.parse(localStorage.getItem("selectedIdx")) ?? []
     );
 
+    //* ♻️useRef
+    //! Зберігаємо попередні значення state для імітації componentDidUpdate
+    const prevState = useRef({
+        selectedButtonsIdx,
+        activeButtonIdx
+    });
+    console.log("♻️useRef_prevState:", prevState);
+
+    //* ♻️♻️useRef
+    //! Прапорець для пропуску першого запуску ефекту оновлення
+    const isFirstRender = useRef(true);
+    console.log("♻️♻️useRef_isFirstRender:", isFirstRender);
+
+
     useEffect(() => {
         console.log("1️⃣❗️.componentDidMount --> useEffect1: [], selectedIdx");
         const saved = localStorage.getItem("selectedIdx");
@@ -45,16 +59,59 @@ export function ColorBoxLifeCycleHooksUseRef({ colorBoxes }) {
         };
     }, [])
 
-    useEffect(() => {
-        console.log("2️⃣❗️.componentDidUpdate --> useEffect2: [selectedButtonsIdx]");
-        localStorage.setItem("selectedIdx", JSON.stringify(selectedButtonsIdx));
-    }, [selectedButtonsIdx])
+    // useEffect(() => {
+    //     console.log("2️⃣❗️.componentDidUpdate --> useEffect2: [selectedButtonsIdx]");
+    //     localStorage.setItem("selectedIdx", JSON.stringify(selectedButtonsIdx));
+    // }, [selectedButtonsIdx])
 
-    useEffect(() => {
-        console.log("3️⃣❗️.componentDidUpdate --> useEffect3: [activeButtonIdx]");
+    // useEffect(() => {
+    //     console.log("3️⃣❗️.componentDidUpdate --> useEffect3: [activeButtonIdx]");
 
-        localStorage.setItem("activeButtonIdx", JSON.stringify(activeButtonIdx));
-    }, [activeButtonIdx])
+    //     localStorage.setItem("activeButtonIdx", JSON.stringify(activeButtonIdx));
+    // }, [activeButtonIdx])
+
+    //! (3+4).localStorage - Оновлення(синхронізація) localStorage при кожній зміні state
+    useEffect(() => {
+        //! (3+4).1.Пропускаємо перший запуск, щоб імітувати componentDidUpdate
+        if (isFirstRender.current) {
+            isFirstRender.current = false;
+            return;
+        };
+
+        console.log("2️⃣♻️useRef❗️.componentDidUpdate --> useEffect2+3: [electedButtonsIdx, activeButtonIdx]");
+
+        //todo: Перевірка оновлення компонента як в componentDidUpdate:
+        //! (3+4).2.Оновлення localStorage "selectedIdx":
+        const prevSelectedButtonsIdx = prevState.current.selectedButtonsIdx;
+        const nextSelectedButtonsIdx = selectedButtonsIdx;
+
+        console.log("🔙♻️prevSelectedButtonsIdx:", prevSelectedButtonsIdx);
+        console.log("🔜♻️nextSelectedButtonsIdx:", nextSelectedButtonsIdx);
+
+        if (prevSelectedButtonsIdx !== nextSelectedButtonsIdx) {
+            console.log("❗️⭕️❗️♻️Оновлено поле localStorage 'activeButtonIdx'");
+            localStorage.setItem("selectedIdx", JSON.stringify(nextSelectedButtonsIdx));
+        };
+
+        //! (3+4).3.Оновлення localStorage "activeButtonIdx":
+        const prevActiveButtonIdx = prevState.current.activeButtonIdx;
+        const nextActiveButtonIdx = activeButtonIdx;
+
+        console.log("🔙♻️prevActiveButtonIdx:", prevActiveButtonIdx);
+        console.log("🔜♻️nextActiveButtonIdx:", nextActiveButtonIdx);
+
+        if (prevActiveButtonIdx !== nextActiveButtonIdx) {
+            console.log("❗️⭕️⭕️❗️♻️Оновлено поле localStorage 'activeButtonIdx'");
+            localStorage.setItem("activeButtonIdx", JSON.stringify(nextActiveButtonIdx));
+        };
+
+        //! (3+4).4.Зберігаємо актуальні значення для наступного оновлення
+        prevState.current = {
+            selectedButtonsIdx,
+            activeButtonIdx
+        };
+    }, [selectedButtonsIdx, activeButtonIdx]);
+
 
     const setActiveIdx = index => {
         let newSelectedButtonsIdx;
