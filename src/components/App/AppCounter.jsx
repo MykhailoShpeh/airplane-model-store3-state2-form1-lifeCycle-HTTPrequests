@@ -182,7 +182,7 @@ export function AppCounter() {
             <CounterReactHooks /> */}
             {/* <CounterClass initialValue={10}/>
             <CounterHooks initialValue={10}/> */}
-            <ClockContainerClass />
+            {/* <ClockContainerClass /> */}
             <ClockContainerHooks />
         </>
     );

@@ -16,6 +16,8 @@ import { ColorBoxLifeCycleHooks } from '@/components/ColorBoxLifeCycle/ColorBoxL
 
 import { ColorBoxLifeCycleHooksUseLocalStorage } from '@/components/ColorBoxLifeCycle/ColorBoxLifeCycleHooksUseLocalStorage.jsx'
 
+import { ColorBoxLifeCycleHooksUseRef } from '@/components/ColorBoxLifeCycle/ColorBoxLifeCycleHooksUseRef.jsx';
+
 const colorBoxOptions = [
     { label: 'red', color: '#ff0000' },
     { label: 'orange', color: '#ffa500' },
@@ -38,7 +40,8 @@ export function AppColorBox() {
             <ColorBox1HooksUseEffect colorBoxes={colorBoxOptions} /> */}
             {/* <ColorBoxLifeCycleClass colorBoxes={colorBoxOptions} /> */}
             {/* <ColorBoxLifeCycleHooks colorBoxes={colorBoxOptions} /> */}
-            <ColorBoxLifeCycleHooksUseLocalStorage colorBoxes={colorBoxOptions} />
+            {/* <ColorBoxLifeCycleHooksUseLocalStorage colorBoxes={colorBoxOptions} /> */}
+            <ColorBoxLifeCycleHooksUseRef colorBoxes={colorBoxOptions} />
         </>
     )
 };

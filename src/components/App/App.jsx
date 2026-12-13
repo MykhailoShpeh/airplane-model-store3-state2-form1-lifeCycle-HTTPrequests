@@ -293,7 +293,7 @@ export class App extends Component {
   };
 
   //? ❗️ Для componentDidUpdate:
-  //? Логіка запиту на http://localhost:3000/usersAircrafts/id для зміни indicesSelectedModels знаходитьсяу окремому методі
+  //? Логіка запиту на http://localhost:3000/usersAircrafts/id для зміни indicesSelectedModels знаходиться у окремому методі
   updateUserInDatabase = async () => {
     const { activeUser, indicesSelectedModels } = this.state;
     try {

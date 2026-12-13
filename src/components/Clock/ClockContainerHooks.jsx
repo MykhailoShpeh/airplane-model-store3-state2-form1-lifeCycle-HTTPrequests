@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { ClockHooks } from './ClockHooks.jsx';
+import { ClockHooksUseRef } from './ClockHooksUseRef.jsx'
 
 
 export function ClockContainerHooks() {
@@ -11,22 +12,22 @@ export function ClockContainerHooks() {
         console.log(`ℹ️ Стан isClockVisible: ${isClockVisible}`);
 
         //! Функція очищення useEffect
-        return () => {console.log("🔴 ClockContainerHooks: cleanup useEffect")};
+        return () => { console.log("🔴 ClockContainerHooks: cleanup useEffect") };
     }, [isClockVisible]);
 
 
     //! Створення та видалення компонента Clock
-        const toggleClock = () => {
-            console.log("🔘 ClockContainerHooks: toggleClock");
-            setIsClockVisible(prevState => !prevState);
-        };
+    const toggleClock = () => {
+        console.log("🔘 ClockContainerHooks: toggleClock");
+        setIsClockVisible(prevState => !prevState);
+    };
 
     return (
         <div style={{ maxWidth: "50%", display: "grid", margin: "20px auto", padding: 20, outline: "1px solid red" }}>
             <h2
                 style={{ color: "darkgreen", textAlign: "center" }}
             >
-                Демонстрація componentWillUnmount() на Hooks
+                Демонстрація componentWillUnmount() на Hooks ClockHooksUseRef
             </h2>
             <br />
 
@@ -42,7 +43,10 @@ export function ClockContainerHooks() {
             </button>
 
             {/*//! Умовне монтування компонента Clock */}
-            {isClockVisible && <ClockHooks />}
+            {/* {isClockVisible && <ClockHooks />} */}
+            {isClockVisible && <ClockHooksUseRef />}
+            {isClockVisible && <ClockHooksUseRef />}
+
         </div>
     );
 };

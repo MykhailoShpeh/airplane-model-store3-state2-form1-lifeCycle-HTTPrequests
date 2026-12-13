@@ -34,7 +34,7 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter basename="/airplane-model-store3-state2-form1-lifeCycle-HTTPrequests">
       {/* <App /> */}
       {/* <AppCounter /> */}
-      {/* <AppColorBox /> */}
+      <AppColorBox />
       {/* <AppSearchDebounce /> */}
       {/* <AppSearchDebounceTextBacklight /> */}
       {/* <AppUncontrolledElementsForm onSubmit={values => console.log(values)} /> */}
@@ -48,7 +48,7 @@ createRoot(document.getElementById('root')).render(
       {/* <AppHTTPRequestAdvanced /> */}
       {/* <AppUseEffect1 />  */}
       {/* <AppUseEffect2 /> */}
-      < AppUseRef />
+      {/* < AppUseRef /> */}
     </BrowserRouter>
   </>
   // </StrictMode >
