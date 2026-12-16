@@ -20,12 +20,12 @@ import {ClockContainerHooks} from '@/components/Clock/ClockContainerHooks.jsx';
 //? із цієї області видимості.
 
 //todo: ======================= 1.Як працю замикання =======================
-console.log("🟡1.Як працю замикання");
+// console.log("🟡1.Як працю замикання");
 function outerFunction() {
   const message = '✅ Привіт із innerFunction!';
 
   function innerFunction() {
-    console.log(message);
+    // console.log(message);
   };
 
   return innerFunction;
@@ -33,7 +33,7 @@ function outerFunction() {
 
 //todo:    Крок 1. Викликаємо зовнішню функцію:
 const myFunction = outerFunction();
-console.log("myFunction: ", myFunction);
+// console.log("myFunction: ", myFunction);
 //todo: Всередині outerFunction() створюється змінна:
 const message = 'Привіт!';
 //todo: А також внутрішня функція innerFunction().
@@ -52,17 +52,17 @@ const message = 'Привіт!';
 myFunction(); //! ✅ Привіт із innerFunction!
 //todo: Вона звертається до message,
 //todo: хоча зовнішня функція вже завершила роботу.
-console.log("");
+// console.log("");
 //todo: ====================================================================
 
 //? ============ 2.Найпоширеніший приклад використання замикань ============
-console.log("🟡2.Найпоширеніший приклад використання замикань");
+// console.log("🟡2.Найпоширеніший приклад використання замикань");
 function createCounter() {
   let counter = 0;
 
   return function () {
     counter++;
-    console.log("counter:", counter);
+    // console.log("counter:", counter);
   };
 };
 
@@ -75,7 +75,7 @@ function createCounter() {
 //! Операція-1. Створюємо та зберігаємо посилання на внутрішню функцію
 const counterLog1 = createCounter();
 //! Операція-2.Викликаємо збережену внутрішню функцію
-console.log("1️⃣Результати вікликів counterLog1():");
+// console.log("1️⃣Результати вікликів counterLog1():");
 counterLog1(); //* 1
 counterLog1(); //* 2
 counterLog1(); //* 3
@@ -102,7 +102,7 @@ counterLog1(); //* 4
 
 const counterLog2 = createCounter();
 //? Чому counter2 починається з одиниці?
-console.log("2️⃣Результати вікликів counterLog2():");
+// console.log("2️⃣Результати вікликів counterLog2():");
 counterLog2(); //* 1
 counterLog2(); //* 2
 counterLog2(); //* 3
@@ -110,11 +110,11 @@ counterLog2(); //* 4
 //? Тому що кожен виклик createCounter() створює
 //? ВЛАСНЕ лексичне оточення та ВЛАСНУ ЗМІННУ counter.
 //? Тобто лічильники НЕЗАЛЕЖНІ один від одного.
-console.log("");
+// console.log("");
 //? ========================================================================
 
 //todo: ================ 3.Приховування змінних (інкапсуляція) =============
-console.log("🟡3.Приховування змінних (інкапсуляція)");
+// console.log("🟡3.Приховування змінних (інкапсуляція)");
 
 //? Замикання дозволяють обмежити прямий доступ до змінних.
 
@@ -141,14 +141,14 @@ function createUser() {
 
 const user = createUser();
 
-console.log("user.getName()", user.getName()); //! Alex
-console.log("1️⃣user.getAge()", user.getAge());  //! 25
+// console.log("user.getName()", user.getName()); //! Alex
+// console.log("1️⃣user.getAge()", user.getAge());  //! 25
 
-user.setAge(30);
+// user.setAge(30);
 
-console.log("2️⃣user.getAge()", user.getAge()); //! 30
+// console.log("2️⃣user.getAge()", user.getAge()); //! 30
 
-console.log("user.userAge", user.userAge); //! undefined
+// console.log("user.userAge", user.userAge); //! undefined
 
 //? Тут змінні userName і userAge недоступні через об'єкт user.
 
@@ -157,7 +157,7 @@ console.log("user.userAge", user.userAge); //! undefined
 
 //? Такий підхід називають інкапсуляцією
 //? - обмеженням прямого доступу до внутрішніх даних.
-console.log("");
+// console.log("");
 //todo: ====================================================================
 
 

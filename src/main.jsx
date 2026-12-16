@@ -22,7 +22,8 @@ import {
   AppHTTPRequestAdvanced,
   AppUseEffect1,
   AppUseEffect2,
-  AppUseRef
+  AppUseRef,
+  AppUseMemo
 } from '@/components/App';
 // import { AppCounter } from './components/App/AppCounter';
 
@@ -49,6 +50,7 @@ createRoot(document.getElementById('root')).render(
       {/* <AppUseEffect1 />  */}
       {/* <AppUseEffect2 /> */}
       {/* < AppUseRef /> */}
+      {/* < AppUseMemo /> */}
     </BrowserRouter>
   </>
   // </StrictMode >
