@@ -853,8 +853,10 @@ export class App extends Component {
   // };
 
   //! Функція яка отримує масив моделей обраного масштабу з компоненту ScaleSelection та додає його в state
-  getModelsSelectedScale = modelsScale => {
+  getModelsSelectedScale = (modelsScale, value) => {
     console.log("Сюди приходить масив моделей обраного масштабу:", modelsScale);
+
+    console.log("Сюди приходить значення обраного масштабу: ", value)
     //todo  при виборі масштабу потрібно аналізувати стан фільтрів та згідно з обраного фільтру брати необхідний масив для подальшої роботи
 
 
@@ -883,7 +885,8 @@ export class App extends Component {
       modelsSelectedScale: modelsScale,
       aircraftArray: result,
       aircraftsArrAfterFiltration: result,
-      searchInputValue: ""
+      searchInputValue: "",
+      modelScale: value,
     })
   }
 
@@ -963,6 +966,7 @@ export class App extends Component {
       radioButtonValue: "brief", //! значення параметра для пошуку/фільтрації радіо-кнопки
       inputSearchPlaceholder: "Введіть назву ЛА", //! значення placeholder для inputSearch
       modelsSelectedScale: this.state.aircrafts,
+      modelScale: "all",
     }))
 
     //! прокрутити сторінку вгору
@@ -1037,6 +1041,7 @@ export class App extends Component {
       radioButtonValue: "brief", //! значення параметра для пошуку/фільтрації радіо-кнопки
       inputSearchPlaceholder: "Введіть назву ЛА", //! значення placeholder для inputSearch
       modelsSelectedScale: this.state.aircrafts,
+      modelScale: "all",
     }))
 
 
@@ -1082,7 +1087,8 @@ export class App extends Component {
       searchInputValue: "", //! значення пошукового інпуту
       radioButtonValue: "brief", //! значення параметра для пошуку/фільтрації радіо-кнопки
       inputSearchPlaceholder: "Введіть назву ЛА", //! значення placeholder для inputSearch
-      modelsSelectedScale: this.state.aircrafts
+      modelsSelectedScale: this.state.aircrafts,
+      modelScale: "all",
     })
 
     //! прокрутити сторінку вгору

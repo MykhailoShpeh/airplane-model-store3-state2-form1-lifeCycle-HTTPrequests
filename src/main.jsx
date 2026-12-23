@@ -33,9 +33,9 @@ createRoot(document.getElementById('root')).render(
   <>
     {/* <BrowserRouter basename="/airplane-model-store3-state2-form1-lifeCycle-HTTPrequests"> */}
     <BrowserRouter basename="/airplane-model-store3-state2-form1-lifeCycle-HTTPrequests">
-      {/* <App /> */}
+      <App />
       {/* <AppCounter /> */}
-      <AppColorBox />
+      {/* <AppColorBox /> */}
       {/* <AppSearchDebounce /> */}
       {/* <AppSearchDebounceTextBacklight /> */}
       {/* <AppUncontrolledElementsForm onSubmit={values => console.log(values)} /> */}

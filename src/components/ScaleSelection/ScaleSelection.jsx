@@ -5,10 +5,31 @@ import aircrafts from '@/json/aircrafts.json';
 import css from './ScaleSelection.module.css'
 
 export class ScaleSelection extends Component {
-   state = {
-    // modelScale: "all", //! масштаб моделі
-    modelScale: this.props.modelScale, //! масштаб моделі
-  };
+    state = {
+        // modelScale: "all", //! масштаб моделі
+        modelScale: this.props.modelScale, //! масштаб моделі
+    };
+
+
+    //? знайти чому не працює
+    // componentDidUpdate(prevProps, prevState) {
+    //     if (prevProps.modelscale !== this.props.modelScale) {
+    //         this.setState({
+    //             modelScale: this.props.modelScale
+    //         });
+    //     };
+    // };
+
+    //! 🔄 Для пепререндеру
+    componentDidUpdate(prevProps, prevState) {
+        if (prevProps.modelScale !== this.props.modelScale) {
+            console.log("Змінився props modelScale🔄")
+            this.setState({
+                modelScale: this.props.modelScale
+            });
+        };
+    };
+
 
 
     handleChangeModelScale = event => {
@@ -37,7 +58,7 @@ export class ScaleSelection extends Component {
             // modelsSelectedScale,
         });
 
-        onGetModelsSelectedScale(modelsSelectedScale);
+        onGetModelsSelectedScale(modelsSelectedScale, value);
     }
 
     render() {
