@@ -1,17 +1,16 @@
-import { useState, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 
 import aircrafts from '@/json/aircrafts.json';
 
 import css from './ScaleSelection.module.css'
 
-export function ScaleSelection () {
-//    state = {
-//     // modelScale: "all", //! масштаб моделі
-//     modelScale: this.props.modelScale, //! масштаб моделі
-//   };
+export function ScaleSelection({ modelScale: modelScaleProps, onGetModelsSelectedScale }) {
 
-    const [modelScale, setModelScale] = useState(this.props.modelScale)
+    const [modelScale, setModelScale] = useState(modelScaleProps)
 
+    useEffect(() => {
+        setModelScale(modelScaleProps)
+    }, [modelScaleProps])
 
     const handleChangeModelScale = event => {
         //! Деструктуризуємо:
@@ -21,52 +20,40 @@ export function ScaleSelection () {
         console.log("Значення value:", value);
 
         //! Деструктуризуємо props:
-        const {
-            onGetModelsSelectedScale
-        } = this.props;
-
         const modelsSelectedScale = value == "all"
             ? aircrafts
             : aircrafts.filter(aircraft => aircraft.model.scale.some(item =>
                 item === Number(value)))
 
-        // console.log("🔴modelsSelectedScale: ", modelsSelectedScale)
-
-        // //! Зберігаємо значення інпутів в state
-        this.setState({
-            //! Використовуємо властивості об'єкта, що обчислюються
-            [name]: value,
-            // modelsSelectedScale,
-        });
-
+        setModelScale(value)
         onGetModelsSelectedScale(modelsSelectedScale);
-    }
+    };
 
-        console.log("-----------------------------------------------");
-        console.log("🔴modelScale: ", modelScale)
-        // console.log("🔴modelsSelectedScale: ", modelsSelectedScale)
-        console.log("-----------------------------------------------");
+    console.log("-----------------------------------------------");
+    console.log("🔴modelScale: ", modelScale)
+    // console.log("🔴modelsSelectedScale: ", modelsSelectedScale)
+    console.log("-----------------------------------------------");
 
-        return (
-            <div className={css.scaleSelectionBox}>
-                <h3 className={css.scaleSelectionTitle}>Оберіть масштаб моделі:</h3>
-                <label>
-                    <select
-                        className={css.scaleSelectionSelect}
-                        name="modelScale"
-                        value={modelScale}
-                        onChange={this.handleChangeModelScale}
-                    >
-                        <option className={css.scaleSelectionOption} value="all">Всі</option>
-                        <option className={css.scaleSelectionOption} value="200">1:200</option>
-                        <option className={css.scaleSelectionOption} value="144">1:144</option>
-                        <option className={css.scaleSelectionOption} value="100">1:100</option>
-                        <option className={css.scaleSelectionOption} value="72">1:72</option>
-                        <option className={css.scaleSelectionOption} value="60">1:60</option>
-                        <option className={css.scaleSelectionOption} value="48">1:48</option>
-                        <option className={css.scaleSelectionOption} value="32">1:32</option>
-                    </select>
-                </label>
-            </div>
-        )
+    return (
+        <div className={css.scaleSelectionBox}>
+            <h3 className={css.scaleSelectionTitle}>Оберіть масштаб моделі:</h3>
+            <label>
+                <select
+                    className={css.scaleSelectionSelect}
+                    name="modelScale"
+                    value={modelScale}
+                    onChange={handleChangeModelScale}
+                >
+                    <option className={css.scaleSelectionOption} value="all">Всі</option>
+                    <option className={css.scaleSelectionOption} value="200">1:200</option>
+                    <option className={css.scaleSelectionOption} value="144">1:144</option>
+                    <option className={css.scaleSelectionOption} value="100">1:100</option>
+                    <option className={css.scaleSelectionOption} value="72">1:72</option>
+                    <option className={css.scaleSelectionOption} value="60">1:60</option>
+                    <option className={css.scaleSelectionOption} value="48">1:48</option>
+                    <option className={css.scaleSelectionOption} value="32">1:32</option>
+                </select>
+            </label>
+        </div>
+    )
 }
