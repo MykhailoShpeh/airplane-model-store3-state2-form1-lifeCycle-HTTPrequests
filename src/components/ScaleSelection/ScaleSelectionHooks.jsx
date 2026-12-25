@@ -12,6 +12,13 @@ export function ScaleSelection({ modelScale: modelScaleProps, onGetModelsSelecte
         setModelScale(modelScaleProps)
     }, [modelScaleProps])
 
+    const modelsSelectedScale = useMemo(() => {
+        return modelScale == "all"
+            ? aircrafts
+            : aircrafts.filter(aircraft => aircraft.model.scale.some(item =>
+                item === Number(modelScale)))
+    }, [aircrafts, modelScale])
+
     const handleChangeModelScale = event => {
         //! Деструктуризуємо:
         const { name, value } = event.currentTarget;
@@ -20,10 +27,10 @@ export function ScaleSelection({ modelScale: modelScaleProps, onGetModelsSelecte
         console.log("Значення value:", value);
 
         //! Деструктуризуємо props:
-        const modelsSelectedScale = value == "all"
-            ? aircrafts
-            : aircrafts.filter(aircraft => aircraft.model.scale.some(item =>
-                item === Number(value)))
+        // const modelsSelectedScale = value == "all"
+        //     ? aircrafts
+        //     : aircrafts.filter(aircraft => aircraft.model.scale.some(item =>
+        //         item === Number(value)))
 
         setModelScale(value)
         onGetModelsSelectedScale(modelsSelectedScale);
