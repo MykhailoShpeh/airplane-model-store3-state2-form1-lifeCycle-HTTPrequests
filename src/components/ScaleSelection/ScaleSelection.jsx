@@ -13,6 +13,8 @@ export function ScaleSelection({ modelScale: modelScaleProps, onGetModelsSelecte
     }, [modelScaleProps])
 
     const modelsSelectedScale = useMemo(() => {
+        console.log("Спрацював useMemo в scaleSelection 🧠")
+
         return modelScale == "all"
             ? aircrafts
             : aircrafts.filter(aircraft => aircraft.model.scale.some(item =>
