@@ -11,6 +11,8 @@ import { Header } from '@/components/Context/Header.jsx';
 import { UserContext1 } from '@/components/Context/UserContext1.jsx';
 import { UserContext2 } from '@/components/Context/UserContext2.jsx';
 import { UserInfo } from '@/components/Context/UserInfo.jsx';
+import { ThemeContext } from '@/components/Context/ThemeContext.jsx';
+import { Header1 } from '@/components/Context/Header1.jsx';
 
 import css from "./AppUseContext.module.css";
 
@@ -124,6 +126,27 @@ export const AppUseContext = () => {
         })
     }
 
+    console.log(
+        '%c--------- 4.Перемикання теми оформлення сайту --------- ',
+        'color: #D33F49',
+    );
+    const [theme, setTheme] = useState('lightgray');
+
+    //! Змінюємо тему оформлення
+    const toggleTheme = () => {
+        setTheme(prevTheme =>
+            // prevTheme === 'light' ? 'dark' : 'light'
+            prevTheme === 'lightgray' ? 'black' : 'lightgray'
+        );
+    };
+
+    //! ВАЖЛИВО:
+    //! Зміна Context викликає повторний рендер споживачів.
+    //! Якщо theme зміниться з 'lightgray' на 'black', 
+    //! компоненти, які використовують ThemeContext, 
+    //! отримають нове значення та будуть оновлені.
+
+
     return (
         <div style={{ maxWidth: "50%", display: "grid", margin: "0 auto" }}>
             <h1 style={{ color: "darkgrey", textAlign: "center" }} >
@@ -161,12 +184,34 @@ export const AppUseContext = () => {
             {/* //todo: 3.Як оновлювати дані через Context? */}
             <div style={{ width: "100%", display: "grid", margin: "0 auto" }}>
                 <h3 className={css.blockTitle}>3.Як оновлювати дані через Context?</h3>
-                <UserContext2.Provider value={{ user2, handleLogout, hadleLogIn}}>
+                <UserContext2.Provider value={{ user2, handleLogout, hadleLogIn }}>
                     {/* <Header /> */}
                     <UserInfo />
                 </UserContext2.Provider>
                 <br />
             </div>
+
+
+            {/* //todo: 4.Перемикання теми оформлення сайту */}
+            <div style={{ width: "100%", display: "grid", margin: "0 auto" }}>
+                <h3 className={css.blockTitle}>4.Перемикання теми оформлення сайту</h3>
+                <ThemeContext.Provider value={{ theme, toggleTheme }}>
+                    <div
+                        style={{
+                            backgroundColor: theme,
+                            color: theme === 'lightgray'
+                                ? 'black'
+                                : 'white'
+                        }}
+                    >
+                        <Header1 />
+                        {/* <Main /> */}
+                        {/* <Footer /> */}
+                    </div>
+                </ThemeContext.Provider>
+                <br />
+            </div>
+
 
         </div>
     )
