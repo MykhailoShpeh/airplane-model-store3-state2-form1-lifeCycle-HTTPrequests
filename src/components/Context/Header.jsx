@@ -1,6 +1,7 @@
 import { useContext } from 'react'; //? 2
 // import { UserMenu } from './UserMenu'; //! 1
 import { UserContext1 } from './UserContext1.jsx'; //? 2
+import { UserContext2 } from './UserContext2.jsx'; 
 
 
 //! Header та UserMenu взагалі нічого не знають
@@ -13,9 +14,10 @@ export function Header() {
             {/* <UserMenu />  */}
             {/* //? 2 */}
             <div>
-                <p>Ім'я користувача: {useContext(UserContext1).name}</p>
-                <p>Вік: {useContext(UserContext1).age}</p>
+                <p>Ім'я користувача: {useContext(UserContext2).name}</p>
+                <p>Вік: {useContext(UserContext2).age}</p>
             </div>
         </header>
     );
 };
+0

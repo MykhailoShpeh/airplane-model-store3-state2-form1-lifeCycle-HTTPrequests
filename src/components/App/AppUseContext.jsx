@@ -13,6 +13,7 @@ import { UserContext2 } from '@/components/Context/UserContext2.jsx';
 import { UserInfo } from '@/components/Context/UserInfo.jsx';
 import { ThemeContext } from '@/components/Context/ThemeContext.jsx';
 import { Header1 } from '@/components/Context/Header1.jsx';
+import { Header2 } from '@/components/Context/Header2.jsx';
 
 import css from "./AppUseContext.module.css";
 
@@ -147,6 +148,60 @@ export const AppUseContext = () => {
     //! отримають нове значення та будуть оновлені.
 
 
+    // -------------------------------------------------------------------------------
+    console.log(
+        '%c--------- 5.Якщо Provider вкладені один в одного, використовується найближчий --------- ',
+        'color: #D33F49',
+    );
+
+// -------------------------------------------------------------------------------
+    console.log(
+        '%c--------- 6.Використання кількох контекстів --------- ',
+        'color: #D33F49',
+    );
+    //! Можна обернути програму кількома Provider:
+    // <UserContext.Provider value={userContextValue}>
+    //     <ThemeContext.Provider value={themeContextValue}>
+    //         <CartContext.Provider value={cartContextValue}>
+    //             <App />
+    //         </CartContext.Provider>
+    //     </ThemeContext.Provider>
+    // </UserContext.Provider>
+
+    //! А в конкретному компоненті отримувати лише необхідні дані:
+    // import { useContext } from 'react';
+    // import { UserContext } from './UserContext';
+    // import { CartContext } from './CartContext';
+
+    // export function Header() {
+    //     const { user } = useContext(UserContext);
+    //     const { cart } = useContext(CartContext);
+
+    //     return (
+    //         <header>
+    //             <p>Пользователь: {user.name}</p>
+    //             <p>Товаров в корзине: {cart.length}</p>
+    //         </header>
+    //     );
+    // };
+
+
+    // -------------------------------------------------------------------------------
+    console.log(
+        '%c--------- 7.Де краще використовувати useContext? --------- ',
+        'color: #D33F49',
+    );
+    //!   Авторизація --- Користувач, статус авторизації, функція виходу
+    //!   Тема оформлення --- light / dark, функція перемикання
+    //!   Кошик інтернет-магазину --- Товари, кількість, функції додавання та видалення
+    //!   Мова програми --- Поточна мова, функція перемикання
+    //!   Установки програми --- Загальні налаштування доступні для різних компонентів
+
+
+    // -------------------------------------------------------------------------------
+
+
+
     return (
         <div style={{ maxWidth: "50%", display: "grid", margin: "0 auto" }}>
             <h1 style={{ color: "darkgrey", textAlign: "center" }} >
@@ -175,9 +230,9 @@ export const AppUseContext = () => {
                 //! Властивість value містить дані, 
                 //! які стануть доступними всім вкладеним компонентам.
                 //! Тепер будь-який компонент усередині цього Provider може отримати об'єкт користувача user. */}
-                <UserContext1.Provider value={user}>
+                {/* <UserContext1.Provider value={user}>
                     <Header />
-                </UserContext1.Provider >
+                </UserContext1.Provider > */}
                 <br />
             </div>
 
@@ -212,6 +267,41 @@ export const AppUseContext = () => {
                 <br />
             </div>
 
+            {/* //todo: 5.Якщо Provider вкладені один в одного, використовується найближчий */}
+            {/* <div style={{ width: "100%", display: "grid", margin: "0 auto" }}>
+                <h3 className={css.blockTitle}>5.Якщо Provider вкладені один в одного, використовується найближчий</h3>
+                <UserContext1.Provider value={{ name: "Сергій", age: 25 }}>
+                    <Header />
+                    <UserContext1.Provider value={{ name: "Петро", age: 21 }}>
+                        <Header />
+                    </UserContext1.Provider >
+                </UserContext1.Provider >
+                <br />
+            </div> */}
+
+            {/* //todo: 5.1. Якщо Provider вкладені один в одного, використовується найближчий */}
+            {/* <div style={{ width: "100%", display: "grid", margin: "0 auto" }}>
+                <h3 className={css.blockTitle}>5.1. Якщо Provider вкладені один в одного, використовується найближчий</h3>
+                <UserContext1.Provider value={{ name: "Сергій", age: 25 }}>
+                    <UserContext1.Provider value={{ name: "Петро", age: 21 }}>
+                        <Header />
+                        <Header />
+                    </UserContext1.Provider >
+                </UserContext1.Provider >
+                <br />
+            </div> */}
+
+            {/* //todo: 5.2. Якщо Provider вкладені один в одного, використовується найближчий */}
+            <div style={{ width: "100%", display: "grid", margin: "0 auto" }}>
+                <h3 className={css.blockTitle}>5.2. Якщо Provider вкладені один в одного, використовується найближчий</h3>
+                <UserContext1.Provider value={{ name: "Сергій", age: 25 }}>
+                    <UserContext2.Provider value={{ name: "Петро", age: 21 }}>
+                        <Header />
+                        <Header2 />
+                    </UserContext2.Provider >
+                </UserContext1.Provider >
+                <br />
+            </div>
 
         </div>
     )
